@@ -1,0 +1,6 @@
+requests>=2.31,<3
+python-dotenv>=1.0,<2
+pydantic>=2.5,<3
+pydantic-settings>=2.0,<3
+pytest>=8.0,<9
+pytest-mock>=3.12,<4

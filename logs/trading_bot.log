@@ -1,0 +1,35 @@
+2026-07-02 02:29:36,067 | INFO     | trading_bot | Order Request Summary: BTCUSDT BUY MARKET qty=0.01
+2026-07-02 02:29:36,069 | INFO     | trading_bot | Request: POST /fapi/v1/order | params: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': '0.01', 'timestamp': 1782939576069, 'recvWindow': 5000, 'signature': '***REDACTED***'}
+2026-07-02 02:29:36,800 | INFO     | trading_bot | Response: HTTP 401 | body: {"code":-2015,"msg":"Invalid API-key, IP, or permissions for action"}
+2026-07-02 02:29:36,800 | ERROR    | trading_bot | Binance API Error
+Traceback (most recent call last):
+  File "D:\binomo\cli.py", line 84, in main
+    result = place_order(client, order)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\binomo\bot\orders.py", line 27, in place_order
+    response = client.place_order(order)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\binomo\bot\client.py", line 135, in place_order
+    return self._request("POST", "/fapi/v1/order", params, signed=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\binomo\bot\client.py", line 94, in _request
+    raise BinanceAPIError(code=code, msg=msg, http_status=response.status_code)
+bot.exceptions.BinanceAPIError: Binance API Error -2015: Invalid API-key, IP, or permissions for action (HTTP 401)
+2026-07-02 02:40:52,458 | INFO     | trading_bot | Order Request Summary: BTCUSDT BUY MARKET qty=0.01
+2026-07-02 02:40:52,458 | INFO     | trading_bot | Request: POST /fapi/v1/order | params: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': '0.01', 'timestamp': 1782940252458, 'recvWindow': 5000, 'signature': '***REDACTED***'}
+2026-07-02 02:40:53,136 | INFO     | trading_bot | Response: HTTP 400 | body: {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+2026-07-02 02:41:17,167 | INFO     | trading_bot | Request: GET /fapi/v1/time | params: {}
+2026-07-02 02:41:17,736 | INFO     | trading_bot | Response: HTTP 200 | body: {"serverTime":1782940274679}
+2026-07-02 02:41:17,736 | INFO     | trading_bot | Calculated time offset: -3057ms
+2026-07-02 02:41:17,736 | INFO     | trading_bot | Order Request Summary: BTCUSDT BUY MARKET qty=0.01
+2026-07-02 02:41:17,736 | INFO     | trading_bot | Request: POST /fapi/v1/order | params: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': '0.01', 'timestamp': 1782940274679, 'recvWindow': 5000, 'signature': '***REDACTED***'}
+2026-07-02 02:41:17,923 | INFO     | trading_bot | Response: HTTP 200 | body: {"orderId":18325697607,"symbol":"BTCUSDT","status":"NEW","clientOrderId":"xG2HqWeEZSeNgcA1qwc8Xu","price":"0.00","origQty":"0.0100","executedQty":"0.0000","cumQty":"0.0000","timeInForce":"GTC","type":"MARKET","reduceOnly":false,"closePosition":false,"side":"BUY","positionSide":"BOTH","stopPrice":"0.00","workingType":"CONTRACT_PRICE","priceProtect":false,"origType":"MARKET","priceMatch":"NONE","selfTradePreventionMode":"EXPIRE_MAKER","goodTillDate":0,"updateTime":1782940274866}
+2026-07-02 02:41:18,427 | INFO     | trading_bot | Request: GET /fapi/v1/order | params: {'symbol': 'BTCUSDT', 'orderId': 18325697607, 'timestamp': 1782940275370, 'recvWindow': 5000, 'signature': '***REDACTED***'}
+2026-07-02 02:41:18,605 | INFO     | trading_bot | Response: HTTP 200 | body: {"orderId":18325697607,"symbol":"BTCUSDT","status":"FILLED","clientOrderId":"xG2HqWeEZSeNgcA1qwc8Xu","price":"0.00","avgPrice":"60200.400000","origQty":"0.0100","executedQty":"0.0100","cumQuote":"602.004000","timeInForce":"GTC","type":"MARKET","reduceOnly":false,"closePosition":false,"side":"BUY","positionSide":"BOTH","stopPrice":"0.00","workingType":"CONTRACT_PRICE","priceProtect":false,"origType":"MARKET","priceMatch":"NONE","selfTradePreventionMode":"EXPIRE_MAKER","goodTillDate":0,"time":1782940274866,"updateTime":1782940274866}
+2026-07-02 02:41:18,605 | INFO     | trading_bot | Market order filled avgPrice fetched successfully: 60200.4 (Attempt 1)
+2026-07-02 02:41:25,663 | INFO     | trading_bot | Request: GET /fapi/v1/time | params: {}
+2026-07-02 02:41:26,253 | INFO     | trading_bot | Response: HTTP 200 | body: {"serverTime":1782940283191}
+2026-07-02 02:41:26,253 | INFO     | trading_bot | Calculated time offset: -3062ms
+2026-07-02 02:41:26,253 | INFO     | trading_bot | Order Request Summary: BTCUSDT SELL LIMIT qty=0.01, price=65000.0, tif=GTC
+2026-07-02 02:41:26,253 | INFO     | trading_bot | Request: POST /fapi/v1/order | params: {'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'LIMIT', 'quantity': '0.01', 'price': '65000', 'timeInForce': 'GTC', 'timestamp': 1782940283191, 'recvWindow': 5000, 'signature': '***REDACTED***'}
+2026-07-02 02:41:26,489 | INFO     | trading_bot | Response: HTTP 200 | body: {"orderId":18325721025,"symbol":"BTCUSDT","status":"NEW","clientOrderId":"VIkoRgxKIl3wM2DMV3AlEC","price":"65000.00","origQty":"0.0100","executedQty":"0.0000","cumQty":"0.0000","timeInForce":"GTC","type":"LIMIT","reduceOnly":false,"closePosition":false,"side":"SELL","positionSide":"BOTH","stopPrice":"0.00","workingType":"CONTRACT_PRICE","priceProtect":false,"origType":"LIMIT","priceMatch":"NONE","selfTradePreventionMode":"EXPIRE_MAKER","goodTillDate":0,"updateTime":1782940283379}
